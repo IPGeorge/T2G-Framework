@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Start &middot; T2G Assistant Documentation</title>
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">T2G Assistant Documentation</a><span class="sep">/</span>Quick Start
+  </nav>
+
+  <article>
+    <p class="eyebrow">Document</p>
+    <h1>Quick Start</h1>
+    <p class="doc-meta">Build a playable SpinBox scene from one prompt</p>
+
+    <p>
+      This walkthrough assumes <a href="installation.html">Installations and Setups</a> is complete.
+      You will build the <strong>SpinBox</strong> demo: a cube on a ground plane that rotates with the
+      left and right arrow keys.
+    </p>
+
+    <h2>1. Start the supporting services</h2>
+    <ol>
+      <li>Run <code>StartService.bat</code> in <code>AssetLibraryService/</code> and leave it running.</li>
+      <li>Load a model in LM Studio and start its local server on port 1234.</li>
+    </ol>
+
+    <h2>2. Launch the assistant</h2>
+    <p>
+      Start <code>T2G_Assistant/T2G Assistant.exe</code>. Confirm that the model, the Unity project, and
+      the asset library paths in its settings point at your local copies.
+    </p>
+
+    <h2>3. Select the spin-box skill</h2>
+    <p>
+      Skills are Markdown recipes stored under <code>StreamingAssets/Skills/</code>. The
+      <code>spin-box</code> skill describes the full scene construction, so the model does not have to
+      infer it from scratch. Enable skills in the settings and select <code>spin-box</code>.
+    </p>
+
+    <h2>4. Describe the game</h2>
+    <p>For example:</p>
+    <pre class="prompt"><code>Create a new space named SpinBox containing the following objects:
+- A camera named Camera at position (0,1,-3).
+- A plane named Ground at position (0,0,0).
+- A cube named Box at position (0,0.5,0).
+- A directional light named Sun.
+Attach a SpinController script to Box so the player can rotate the cube around its Y-axis using the left and right arrow keys. The cube should rotate continuously while either key is held down and stop when neither key is pressed.
+Follow the SpinBox skill to generate the complete sequence of instructions.</code></pre>
+    <p>The skill expands this into one instruction sequence with six operations:</p>
+    <ol>
+      <li><code>create_space</code> &mdash; a new space named <code>SpinBox</code>.</li>
+      <li><code>create_object</code> &mdash; <code>Camera</code> at <code>(0, 1, -3)</code>.</li>
+      <li><code>create_object</code> &mdash; <code>Ground</code> plane at the origin.</li>
+      <li><code>create_object</code> &mdash; <code>Box</code> cube at <code>(0, 0.5, 0)</code>.</li>
+      <li><code>create_object</code> &mdash; <code>Sun</code> directional light.</li>
+      <li><code>add_component</code> &mdash; attach <code>SpinController</code> to <code>Box</code>.</li>
+    </ol>
+    <p>
+      Each object is described semantically &mdash; <code>camera</code>, <code>plane</code>,
+      <code>cube</code>, <code>directional light</code> &mdash; and resolved to a real asset by the
+      library service. The controller is supplied inline as C# source, so no manual scripting is needed.
+    </p>
+
+    <h2>5. Run the scene</h2>
+    <p>
+      After execution, the Unity scene contains the new space and objects, and <code>SpinController</code>
+      is attached to the cube. Press the left and right arrow keys: the cube rotates at 90 degrees per
+      second and stops when both keys are released.
+    </p>
+    <figure class="figure">
+      <div class="figure-frame">
+        <img src="../assets/figures/fig3.png" alt="Unity editor showing the generated SpinBox scene: a hierarchy with Camera, Ground, Box and Sun, and the Box inspector with SpinController attached and Speed set to 90."
+             width="330" height="180" loading="lazy">
+      </div>
+      <figcaption>
+        <strong>Fig. 1.</strong> The generated SpinBox scene in Unity after execution, showing the object
+        hierarchy and the <code>SpinController</code> component attached to <code>Box</code> with a
+        rotation speed of 90.
+      </figcaption>
+    </figure>
+    <h2>6. Keep going</h2>
+    <p>
+      The assistant records the result in GameDesc. Follow-up requests such as renaming the cube, changing
+      its position, or adding another object build on that state instead of starting over.
+    </p>
+
+    <div class="note">
+      <p>
+        If a request is ambiguous, the assistant may ask a clarifying question before producing
+        instructions. Answer in the chat and it will continue with the same sequence.
+      </p>
+    </div>
+
+    <h2>Next</h2>
+    <ul>
+      <li><a href="experiments.html">Experiments</a> &mdash; the larger demo scenarios, including re-creating ShootingRange from a saved GameDesc.</li>
+      <li><a href="../index.html#videos">Demo Videos</a> &mdash; watch the same workflow recorded.</li>
+    </ul>
+  </article>
+
+  <footer class="page-footer">
+    <p><a href="../index.html">&larr; Back to documentation index</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
